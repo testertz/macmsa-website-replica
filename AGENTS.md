@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Website recreation architecture
+- Keep the public MacMSA page captures in `src/content` and render them through shared React markup adapters; this preserves exact visual structure while providing app-owned navigation and interactions.
+- Keep the reference palette and typography in shared styles and all downloaded media in Lovable asset pointers; this preserves fidelity without large binary files in Git.
