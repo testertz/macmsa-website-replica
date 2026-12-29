@@ -76,19 +76,19 @@
 
 :root {
   --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
+  --background: oklch(0.961 0.016 85);
+  --foreground: oklch(0.218 0.025 350);
+  --card: oklch(0.984 0.008 85);
+  --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--card-foreground);
-  --primary: oklch(0.208 0.042 265.755);
+  --primary: oklch(0.392 0.15 4);
   --primary-foreground: oklch(0.984 0.003 247.858);
   --secondary: oklch(0.968 0.007 247.896);
   --secondary-foreground: oklch(0.208 0.042 265.755);
   --muted: oklch(0.968 0.007 247.896);
   --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
+  --accent: oklch(0.937 0.024 5);
   --accent-foreground: oklch(0.208 0.042 265.755);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
@@ -156,3 +156,5 @@
     color: var(--color-foreground);
   }
 }
+
+.reference-viewer{max-width:min(94vw, seventy);max-width:min(94vw,70rem);max-height:94dvh;overflow:auto}.reference-viewer img{max-height:70dvh;width:auto;object-fit:contain;margin:auto}.reference-video{width:100%;height:100%;min-height:280px;aspect-ratio:16/9;border:0}.copy-top{position:fixed;bottom:1.5rem;right:1.5rem;z-index:45;border-radius:50%;width:48px;height:48px;background:var(--brand);color:var(--paper-50);border:1px solid var(--paper-200)}.copy-event-days{display:grid;gap:1.5rem;margin-top:2rem}.copy-event-days h3{font-family:var(--font-body);font-size:1rem;margin-bottom:.75rem}.copy-film-fallback{padding:2rem;color:var(--paper-50)}.cal-filter{display:flex;gap:.5rem;margin-bottom:1.5rem}.cal-filter button{padding:.45rem 1rem;border:1px solid var(--line);border-radius:var(--radius-pill);background:var(--paper-50)}.cal-filter button[aria-pressed=true]{background:var(--brand);color:var(--paper-50)}.cal__day:disabled{cursor:default}.mag .book__base{z-index:1}.reference-viewer .cluster{justify-content:center}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

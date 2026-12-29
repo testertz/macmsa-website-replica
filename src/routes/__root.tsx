@@ -11,6 +11,9 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import referenceCss from "../reference.css?url";
+import { SiteHeader, SiteFooter, BackToTop } from "@/components/reference-markup";
+import { z } from "zod";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -74,6 +77,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  validateSearch: z.object({ topic: z.string().optional(), ep: z.string().optional(), sort: z.string().optional(), week: z.number().optional(), audience: z.string().optional(), archive: z.string().optional(), spread: z.number().optional() }),
   head: () => ({
     // Replace these placeholders with the app's name and description when first building the app.
     // Each content route, / included, must still set its own head(). Never add og:image or
@@ -81,21 +85,23 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "MacMSA — McMaster Muslim Students’ Association" },
+      { name: "description", content: "Prayer times, events, and resources for Muslim students at McMaster University since 1967." },
+      { name: "author", content: "MacMSA" },
+      { property: "og:title", content: "MacMSA — McMaster Muslim Students’ Association" },
+      { property: "og:description", content: "Prayer times, events, and resources for Muslim students at McMaster University since 1967." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
+      { name: "twitter:site", content: "@macmsa" },
     ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "stylesheet", href: referenceCss },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..700,0..100,0..1;1,9..144,400..700,0..100,0..1&family=Instrument+Sans:wght@400..700&family=Amiri&display=swap" },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
     ],
   }),
   shellComponent: RootShell,
@@ -124,7 +130,11 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+      <a className="skip-link" href="#main">Skip to content</a>
+      <SiteHeader />
       <Outlet />
+      <SiteFooter />
+      <BackToTop />
     </QueryClientProvider>
   );
 }
